@@ -80,7 +80,7 @@ Import it after every `#include` in a source: GCC 16 and Clang with libc++ fail 
 
 Two compilers mishandle parts of the module that work through the headers:
 
-- GCC 14 drops the deduction guides, so class template argument deduction of `span`, `unexpected`, and `function_ref` fails through `import`; including their headers before the import restores it. Odr-using `true_type::value` can also fail to link. GCC 15 handles both.
+- GCC 14 drops the deduction guides, so class template argument deduction of `span`, `unexpected`, and `function_ref` fails through `import`; including their headers before the import restores it. Odr-using `true_type::value` can also fail to link, and a source whose standard headers forward-declare `std::auto_ptr` without including `<memory>` gets a spurious `-Wattributes` warning, which including `<memory>` before the import avoids. GCC 15 handles all three.
 - MSVC 19.44 (Visual Studio 2022) drops the specializations of standard templates for the library's types, such as `std::tuple_size` for `integer_sequence`, `std::hash` for `unique_ptr`, and `std::ranges::enable_view` for `span`. MSVC 19.5x handles them.
 
 ## Building and Testing

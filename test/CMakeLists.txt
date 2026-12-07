@@ -75,6 +75,12 @@ function(yk_polyfill_add_module_test_suite cxx_version)
         ${target_name}
         PRIVATE YK_POLYFILL_TEST_MODULE YK_POLYFILL_CATCH2_MAJOR_VERSION=${YK_POLYFILL_CATCH2_MAJOR_VERSION}
     )
+    # GCC 14 warns that std::auto_ptr's deprecation comes after its definition when it merges the forward declaration that
+    # Catch2's libstdc++ headers give the importer with the definition from <memory> in the module.
+    target_compile_options(
+        ${target_name}
+        PRIVATE $<$<AND:$<CXX_COMPILER_ID:GNU>,$<VERSION_LESS:$<CXX_COMPILER_VERSION>,15>>:-Wno-attributes>
+    )
     target_link_libraries(${target_name} PRIVATE yk::polyfill_module Catch2::Catch2WithMain)
     add_test(NAME ${target_name} COMMAND ${target_name})
 endfunction()
