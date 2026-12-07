@@ -44,6 +44,12 @@ if(YK_POLYFILL_MODULE)
                 FILES ${CMAKE_CURRENT_SOURCE_DIR}/modules/yk.polyfill.cppm
     )
     target_link_libraries(yk_polyfill_module PUBLIC yk_polyfill)
+    # yk_polyfill supplies this path when building yk.polyfill here, but CMake 3.28 exports it to an installed module's
+    # consumers only from the module target's own include directories.
+    target_include_directories(
+        yk_polyfill_module
+        PRIVATE $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include> $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
+    )
     target_compile_features(yk_polyfill_module PUBLIC cxx_std_20)
     set_target_properties(yk_polyfill_module PROPERTIES EXPORT_NAME polyfill_module)
     add_library(yk::polyfill_module ALIAS yk_polyfill_module)
