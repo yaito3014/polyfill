@@ -31,11 +31,11 @@ struct cw_value_nonnull : true_type {};
 template<auto c, class F>
 struct cw_value_nonnull<c, F, true> : bool_constant<constant_wrapper<c, F>::value != nullptr> {};
 
-// Whether T satisfies constant_wrapper's exposition-only constexpr-param concept.
+// Whether T satisfies constant_wrapper's exposition-only constexpr-param concept, spelled out as xo::is_constexpr_param is.
 template<class T, class = void>
 struct cw_is_constexpr_param : false_type {};
 template<class T>
-struct cw_is_constexpr_param<T, void_t<constant_wrapper<T::value>>> : true_type {};
+struct cw_is_constexpr_param<T, void_t<constant_wrapper<T::value, typename std::decay<decltype(T::value)>::type>>> : true_type {};
 
 // Second [func.wrap.ref.ctor] mandate of the no-object constructor: if every argument
 // type is a constant (constexpr-param), the callable invoked with their constant values

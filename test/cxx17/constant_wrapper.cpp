@@ -4,6 +4,8 @@
 #  include <catch2/catch_test_macros.hpp>
 #endif
 
+#include <type_traits>
+
 #ifdef YK_POLYFILL_TEST_MODULE
 import yk.polyfill;
 #else
@@ -17,6 +19,16 @@ namespace {
 int fn(int x) { return 2 * x; }
 
 }  // namespace
+
+TEST_CASE("constant_wrapper - constexpr_param")
+{
+  STATIC_REQUIRE(pf::xo::is_constexpr_param<pf::constant_wrapper<5>>::value);
+  STATIC_REQUIRE(pf::xo::is_constexpr_param<std::integral_constant<int, 5>>::value);
+  STATIC_REQUIRE(!pf::xo::is_constexpr_param<int>::value);
+
+  STATIC_REQUIRE(std::is_same<decltype(+pf::cw<5>), pf::constant_wrapper<5>>::value);
+  STATIC_REQUIRE(std::is_same<decltype(pf::cw<12> + pf::cw<34>), pf::constant_wrapper<46>>::value);
+}
 
 TEST_CASE("constant_wrapper")
 {
