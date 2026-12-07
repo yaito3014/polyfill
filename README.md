@@ -61,6 +61,23 @@ pf::optional<int> opt = 42;
 auto result = opt.and_then([](int x) -> pf::optional<int> { return x * 2; });
 ```
 
+### Named module
+
+With C++20, CMake 3.28 or later, and the Ninja or Visual Studio generator, configuring with `-DYK_POLYFILL_MODULE=ON` adds the `yk::polyfill_module` target, which provides the named module `yk.polyfill`:
+
+```cmake
+target_link_libraries(your_target PRIVATE yk::polyfill_module)
+```
+
+```cpp
+import yk.polyfill;
+
+namespace pf = yk::polyfill;
+```
+
+The module exports the same names as the headers, but no macros. It can be mixed with `#include <yk/polyfill/...>` in one program.
+Import it after every `#include` in a source: GCC 16 and Clang with libc++ fail on standard headers included after importing a module that includes them.
+
 ## Building and Testing
 
 Tests are organized by the minimum C++ standard required to compile them (`test/cxx11/`, `test/cxx14/`, etc.). Which test suites are built is controlled by `CMAKE_CXX_STANDARD`:
