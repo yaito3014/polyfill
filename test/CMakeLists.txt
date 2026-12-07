@@ -56,8 +56,14 @@ function(yk_polyfill_add_module_test_suite cxx_version)
     if(NOT TARGET yk_polyfill_module OR YK_POLYFILL_CXX_STANDARD LESS 20)
         return()
     endif()
+    set(sources ${ARGN})
+    foreach(excluded ${YK_POLYFILL_MODULE_TEST_EXCLUDED})
+        if(excluded MATCHES "^cxx${cxx_version}/(.*)$")
+            list(REMOVE_ITEM sources ${CMAKE_MATCH_1})
+        endif()
+    endforeach()
     set(target_name yk_polyfill_cxx${cxx_version}_module_test)
-    add_executable(${target_name} ${ARGN})
+    add_executable(${target_name} ${sources})
     set_target_properties(
         ${target_name}
         PROPERTIES
@@ -76,6 +82,26 @@ endfunction()
 # Clang 21 and GCC 14 reject importing a module built with GNU extensions into a translation unit built without them.
 if(TARGET yk_polyfill_module)
     set_target_properties(yk_polyfill_module PROPERTIES CXX_EXTENSIONS OFF)
+endif()
+
+# Module test sources, as cxxNN/<source>, that the compiler fails on through import although the module is well-formed.
+set(YK_POLYFILL_MODULE_TEST_EXCLUDED)
+if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 15)
+    # GCC 14 drops the deduction guides in the global module fragment, which [module.global.frag]/3 keeps along with their
+    # class template, and leaves true_type::value undefined in the importer.
+    list(
+        APPEND YK_POLYFILL_MODULE_TEST_EXCLUDED
+        cxx11/integral_constant.cpp
+        cxx17/expected.cpp
+        cxx17/span.cpp
+        cxx20/function_ref.cpp
+        cxx20/span.cpp
+    )
+endif()
+if(MSVC AND MSVC_VERSION LESS 1950)
+    # MSVC 19.44 loses the specializations of std templates in the global module fragment, which [module.global.frag]/3
+    # keeps along with the primary template the module names.
+    list(APPEND YK_POLYFILL_MODULE_TEST_EXCLUDED cxx11/integer_sequence.cpp cxx20/span.cpp)
 endif()
 
 set(YK_POLYFILL_CXX_VERSIONS 11 14 17 20 23 26)
