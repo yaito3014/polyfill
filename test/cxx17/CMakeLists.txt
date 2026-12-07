@@ -40,3 +40,17 @@ if(CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
     target_compile_options(yk_polyfill_cxx17_without_zc_cplusplus PRIVATE /Zc:__cplusplus-)
     target_include_directories(yk_polyfill_cxx17_without_zc_cplusplus PRIVATE ${PROJECT_SOURCE_DIR}/include)
 endif()
+
+yk_polyfill_add_module_test_suite(
+    17
+    constant_wrapper.cpp
+    copyable_function.cpp
+    expected.cpp
+    invocable_traits.cpp
+    move_only_function.cpp
+    optional.cpp
+    span.cpp
+    toptional.cpp
+    unique_ptr.cpp
+    variant.cpp
+)

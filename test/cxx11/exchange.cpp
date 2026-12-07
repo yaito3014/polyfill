@@ -4,9 +4,13 @@
 #  include <catch2/catch_test_macros.hpp>
 #endif
 
-#include <yk/polyfill/utility.hpp>
-
 #include <memory>
+
+#ifdef YK_POLYFILL_TEST_MODULE
+import yk.polyfill;
+#else
+#  include <yk/polyfill/utility.hpp>
+#endif
 
 namespace pf = yk::polyfill;
 

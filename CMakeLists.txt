@@ -25,6 +25,36 @@ target_sources(
 # alias
 add_library(yk::polyfill ALIAS yk_polyfill)
 
+# named module
+option(
+    YK_POLYFILL_MODULE
+    "build the yk.polyfill named module (needs C++20, CMake 3.28, and the Ninja or Visual Studio generator)"
+    OFF
+)
+if(YK_POLYFILL_MODULE)
+    if(CMAKE_VERSION VERSION_LESS 3.28)
+        message(FATAL_ERROR "YK_POLYFILL_MODULE needs CMake 3.28 or newer")
+    endif()
+    add_library(yk_polyfill_module STATIC)
+    target_sources(
+        yk_polyfill_module
+        PUBLIC
+            FILE_SET CXX_MODULES
+                BASE_DIRS ${CMAKE_CURRENT_SOURCE_DIR}/modules
+                FILES ${CMAKE_CURRENT_SOURCE_DIR}/modules/yk.polyfill.cppm
+    )
+    target_link_libraries(yk_polyfill_module PUBLIC yk_polyfill)
+    # yk_polyfill supplies this path when building yk.polyfill here, but CMake 3.28 exports it to an installed module's
+    # consumers only from the module target's own include directories.
+    target_include_directories(
+        yk_polyfill_module
+        PRIVATE $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include> $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
+    )
+    target_compile_features(yk_polyfill_module PUBLIC cxx_std_20)
+    set_target_properties(yk_polyfill_module PROPERTIES EXPORT_NAME polyfill_module)
+    add_library(yk::polyfill_module ALIAS yk_polyfill_module)
+endif()
+
 # test
 option(YK_POLYFILL_BUILD_TESTING "build tests" ${PROJECT_IS_TOP_LEVEL})
 
@@ -40,11 +70,24 @@ install(
     FILE_SET yk_polyfill_headers_set
 )
 
+set(YK_POLYFILL_EXPORT_MODULE_ARGS)
+if(TARGET yk_polyfill_module)
+    # The interface unit is installed as source, since BMIs depend on the compiler and its flags.
+    install(
+        TARGETS yk_polyfill_module
+        EXPORT yk-polyfill-export
+        ARCHIVE
+        FILE_SET CXX_MODULES DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/yk/polyfill/modules
+    )
+    set(YK_POLYFILL_EXPORT_MODULE_ARGS CXX_MODULES_DIRECTORY cxx-modules)
+endif()
+
 install(
     EXPORT yk-polyfill-export
     FILE yk-polyfill-targets.cmake
     NAMESPACE yk::
     DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/yk/polyfill
+    ${YK_POLYFILL_EXPORT_MODULE_ARGS}
 )
 
 include(CMakePackageConfigHelpers)
@@ -74,6 +117,7 @@ export(
     EXPORT yk-polyfill-export
     NAMESPACE yk::
     FILE ${CMAKE_CURRENT_BINARY_DIR}/yk-polyfill-targets.cmake
+    ${YK_POLYFILL_EXPORT_MODULE_ARGS}
 )
 
 # CPS

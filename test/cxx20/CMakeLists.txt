@@ -16,3 +16,17 @@ target_link_libraries(
 )
 
 add_test(NAME yk_polyfill_cxx20_test COMMAND yk_polyfill_cxx20_test)
+
+yk_polyfill_add_module_test_suite(
+    20
+    constant_wrapper.cpp
+    expected.cpp
+    function_ref.cpp
+    indirect.cpp
+    optional.cpp
+    polymorphic.cpp
+    span.cpp
+    toptional.cpp
+    unique_ptr.cpp
+    variant.cpp
+)

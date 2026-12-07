@@ -61,6 +61,28 @@ pf::optional<int> opt = 42;
 auto result = opt.and_then([](int x) -> pf::optional<int> { return x * 2; });
 ```
 
+### Named module
+
+With C++20, CMake 3.28 or later, and the Ninja or Visual Studio generator, configuring with `-DYK_POLYFILL_MODULE=ON` adds the `yk::polyfill_module` target, which provides the named module `yk.polyfill`:
+
+```cmake
+target_link_libraries(your_target PRIVATE yk::polyfill_module)
+```
+
+```cpp
+import yk.polyfill;
+
+namespace pf = yk::polyfill;
+```
+
+The module exports the same names as the headers, but no macros. It can be mixed with `#include <yk/polyfill/...>` in one program.
+Import it after every `#include` in a source: GCC 16 and Clang with libc++ fail on standard headers included after importing a module that includes them.
+
+Two compilers mishandle parts of the module that work through the headers:
+
+- GCC 14 drops the deduction guides, so class template argument deduction of `span`, `unexpected`, and `function_ref` fails through `import`; including their headers before the import restores it. Odr-using `true_type::value` can also fail to link, and a source whose standard headers forward-declare `std::auto_ptr` without including `<memory>` gets a spurious `-Wattributes` warning, which including `<memory>` before the import avoids. GCC 15 handles all three.
+- MSVC 19.44 (Visual Studio 2022) drops the specializations of standard templates for the library's types, such as `std::tuple_size` for `integer_sequence`, `std::hash` for `unique_ptr`, and `std::ranges::enable_view` for `span`. MSVC 19.5x handles them.
+
 ## Building and Testing
 
 Tests are organized by the minimum C++ standard required to compile them (`test/cxx11/`, `test/cxx14/`, etc.). Which test suites are built is controlled by `CMAKE_CXX_STANDARD`:

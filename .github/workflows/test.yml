@@ -14,6 +14,7 @@ on:
       - main
     paths: &paths-to-detect
       - "include/**/*"
+      - "modules/**/*"
       - "test/**/*"
       - ".github/workflows/**/*"
   pull_request:
@@ -23,7 +24,32 @@ on:
 
 jobs:
   test:
-    uses: yaito3014/cpp-ci/.github/workflows/cmake-test.yml@v0.1.0
+    uses: yaito3014/cpp-ci/.github/workflows/cmake-test.yml@v0.3.0
     with:
       cxx-versions: "[11, 14, 17, 20, 23, 26]"
       cmake-args: -DYK_POLYFILL_CI=ON
+      module-cmake-args: -DYK_POLYFILL_MODULE=ON
+      module-gen-args: >-
+        --module yk.polyfill --namespace yk::polyfill
+        --include-dir include --output modules/yk.polyfill.cppm
+        yk/polyfill/bit.hpp
+        yk/polyfill/concepts.hpp
+        yk/polyfill/expected.hpp
+        yk/polyfill/extension/always_false.hpp
+        yk/polyfill/extension/ebo_storage.hpp
+        yk/polyfill/extension/invocable_traits.hpp
+        yk/polyfill/extension/is_convertible_without_narrowing.hpp
+        yk/polyfill/extension/pack_indexing.hpp
+        yk/polyfill/extension/specialization_of.hpp
+        yk/polyfill/extension/toptional.hpp
+        yk/polyfill/functional.hpp
+        yk/polyfill/indirect.hpp
+        yk/polyfill/memory.hpp
+        yk/polyfill/new.hpp
+        yk/polyfill/optional.hpp
+        yk/polyfill/polymorphic.hpp
+        yk/polyfill/span.hpp
+        yk/polyfill/tuple.hpp
+        yk/polyfill/type_traits.hpp
+        yk/polyfill/utility.hpp
+        yk/polyfill/variant.hpp
