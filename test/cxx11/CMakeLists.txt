@@ -80,3 +80,37 @@ if(YK_POLYFILL_HAVE_FNO_ASSUME_SANE_OPERATORS_NEW_DELETE)
 endif()
 
 add_test(NAME yk_polyfill_cxx11_allocation_test COMMAND yk_polyfill_cxx11_allocation_test)
+
+yk_polyfill_add_module_test_suite(
+    11
+    apply.cpp
+    conjunction.cpp
+    copyable_function.cpp
+    disjunction.cpp
+    exchange.cpp
+    expected.cpp
+    function_ref.cpp
+    indirect.cpp
+    integer_sequence.cpp
+    integral_constant.cpp
+    invocable_traits.cpp
+    is_bounded_array.cpp
+    is_convertible_without_narrowing.cpp
+    is_nothrow_convertible.cpp
+    is_null_pointer.cpp
+    is_swappable.cpp
+    is_swappable_with.cpp
+    is_unbounded_array.cpp
+    launder.cpp
+    make_unique.cpp
+    move_only_function.cpp
+    negation.cpp
+    optional.cpp
+    polymorphic.cpp
+    ranges_swap.cpp
+    remove_cvref.cpp
+    span.cpp
+    toptional.cpp
+    unique_ptr.cpp
+    void_t.cpp
+)

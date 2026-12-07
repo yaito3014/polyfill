@@ -4,14 +4,18 @@
 #  include <catch2/catch_test_macros.hpp>
 #endif
 
-#include <yk/polyfill/tuple.hpp>
-
 #include <string>
 #include <tuple>
 #include <utility>
 #include <version>
 
 #include <cstddef>
+
+#ifdef YK_POLYFILL_TEST_MODULE
+import yk.polyfill;
+#else
+#  include <yk/polyfill/tuple.hpp>
+#endif
 
 namespace pf = yk::polyfill;
 

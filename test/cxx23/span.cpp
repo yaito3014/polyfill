@@ -4,11 +4,15 @@
 #  include <catch2/catch_test_macros.hpp>
 #endif
 
-#include <yk/polyfill/span.hpp>
-
 #include <iterator>
 #include <ranges>
 #include <type_traits>
+
+#ifdef YK_POLYFILL_TEST_MODULE
+import yk.polyfill;
+#else
+#  include <yk/polyfill/span.hpp>
+#endif
 
 namespace pf = yk::polyfill;
 

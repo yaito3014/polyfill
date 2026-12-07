@@ -48,6 +48,36 @@ function(yk_polyfill_fetch_catch2 cxx_standard out_major_version)
     endif()
 endfunction()
 
+# Builds the given sources of a suite again, through `import yk.polyfill;` instead of the headers.
+# Sources that use detail:: or YK_POLYFILL_* macros are left out, since import provides neither.
+# The sources import yk.polyfill after every #include: GCC 16 and Clang with libc++ fail on std headers included after
+# importing a module that includes them.
+function(yk_polyfill_add_module_test_suite cxx_version)
+    if(NOT TARGET yk_polyfill_module OR YK_POLYFILL_CXX_STANDARD LESS 20)
+        return()
+    endif()
+    set(target_name yk_polyfill_cxx${cxx_version}_module_test)
+    add_executable(${target_name} ${ARGN})
+    set_target_properties(
+        ${target_name}
+        PROPERTIES
+            CXX_EXTENSIONS OFF
+            # CMP0155 is OLD under the minimum version 3.23, so sources are not scanned for imports by default.
+            CXX_SCAN_FOR_MODULES ON
+    )
+    target_compile_definitions(
+        ${target_name}
+        PRIVATE YK_POLYFILL_TEST_MODULE YK_POLYFILL_CATCH2_MAJOR_VERSION=${YK_POLYFILL_CATCH2_MAJOR_VERSION}
+    )
+    target_link_libraries(${target_name} PRIVATE yk::polyfill_module Catch2::Catch2WithMain)
+    add_test(NAME ${target_name} COMMAND ${target_name})
+endfunction()
+
+# Clang 21 and GCC 14 reject importing a module built with GNU extensions into a translation unit built without them.
+if(TARGET yk_polyfill_module)
+    set_target_properties(yk_polyfill_module PROPERTIES CXX_EXTENSIONS OFF)
+endif()
+
 set(YK_POLYFILL_CXX_VERSIONS 11 14 17 20 23 26)
 
 foreach(required_cxx_version ${YK_POLYFILL_CXX_VERSIONS})

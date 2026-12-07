@@ -1,9 +1,13 @@
 #include <catch2/catch_test_macros.hpp>
 
-#include <yk/polyfill/polymorphic.hpp>
-#include <yk/polyfill/utility.hpp>
-
 #include <compare>
+
+#ifdef YK_POLYFILL_TEST_MODULE
+import yk.polyfill;
+#else
+#  include <yk/polyfill/polymorphic.hpp>
+#  include <yk/polyfill/utility.hpp>
+#endif
 
 // VS2022 (MSVC < 19.50) cannot evaluate polymorphic in a constant expression
 // because destroy() is not constexpr there (compiler bug workaround).

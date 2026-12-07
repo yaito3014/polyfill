@@ -16,3 +16,9 @@ target_link_libraries(
 )
 
 add_test(NAME yk_polyfill_cxx23_test COMMAND yk_polyfill_cxx23_test)
+
+yk_polyfill_add_module_test_suite(
+    23
+    constant_wrapper.cpp
+    span.cpp
+)

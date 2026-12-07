@@ -1,8 +1,12 @@
 #include <catch2/catch_test_macros.hpp>
 
-#include <yk/polyfill/utility.hpp>
-
 #include <array>
+
+#ifdef YK_POLYFILL_TEST_MODULE
+import yk.polyfill;
+#else
+#  include <yk/polyfill/utility.hpp>
+#endif
 
 namespace pf = yk::polyfill;
 

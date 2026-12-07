@@ -4,11 +4,15 @@
 #  include <catch2/catch_test_macros.hpp>
 #endif
 
-#include <yk/polyfill/extension/is_convertible_without_narrowing.hpp>
-
 #include <cstddef>
 #include <cstdint>
 #include <type_traits>
+
+#ifdef YK_POLYFILL_TEST_MODULE
+import yk.polyfill;
+#else
+#  include <yk/polyfill/extension/is_convertible_without_narrowing.hpp>
+#endif
 
 namespace pf = yk::polyfill;
 

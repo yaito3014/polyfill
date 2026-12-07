@@ -27,3 +27,13 @@ target_link_libraries(
 )
 
 add_test(NAME yk_polyfill_cxx14_test COMMAND yk_polyfill_cxx14_test)
+
+yk_polyfill_add_module_test_suite(
+    14
+    expected.cpp
+    integer_sequence.cpp
+    optional.cpp
+    ranges_swap.cpp
+    span.cpp
+    variant.cpp
+)
