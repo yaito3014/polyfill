@@ -24,7 +24,7 @@ on:
 
 jobs:
   test:
-    uses: yaito3014/cpp-ci/.github/workflows/cmake-test.yml@v0.3.0
+    uses: yaito3014/cpp-ci/.github/workflows/cmake-test.yml@v0.3.1
     with:
       cxx-versions: "[11, 14, 17, 20, 23, 26]"
       cmake-args: -DYK_POLYFILL_CI=ON
