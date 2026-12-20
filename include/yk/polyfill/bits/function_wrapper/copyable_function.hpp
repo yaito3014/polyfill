@@ -40,11 +40,11 @@
 #if __cpp_noexcept_function_type >= 201510L
 
 #  define YK_POLYFILL_BITS_FUNCTION_WRAPPER_APPLY_NOEXCEPT
-#  include "yk/polyfill/bits/function_wrapper/copyable_function.ipp>
+#  include <yk/polyfill/bits/function_wrapper/copyable_function.ipp>
 
 #  define YK_POLYFILL_BITS_FUNCTION_WRAPPER_APPLY_CONST
 #  define YK_POLYFILL_BITS_FUNCTION_WRAPPER_APPLY_NOEXCEPT
-#  include "yk/polyfill/bits/function_wrapper/copyable_function.ipp>
+#  include <yk/polyfill/bits/function_wrapper/copyable_function.ipp>
 
 #  define YK_POLYFILL_BITS_FUNCTION_WRAPPER_APPLY_LVALUE_REF
 #  define YK_POLYFILL_BITS_FUNCTION_WRAPPER_APPLY_NOEXCEPT
