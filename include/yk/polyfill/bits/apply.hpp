@@ -2,8 +2,8 @@
 #define YK_ZZ_POLYFILL_BITS_APPLY_HPP
 
 #include <yk/polyfill/bits/core_traits.hpp>
-
 #include <yk/polyfill/bits/invoke.hpp>
+
 #include <yk/polyfill/utility.hpp>
 
 #include <tuple>

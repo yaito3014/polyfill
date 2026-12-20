@@ -18,12 +18,12 @@
 #include <memory>
 #include <utility>
 
-#include <cstddef>
-#include <cstdint>
-
 #if YK_POLYFILL_CXX_VERSION >= 202002L
 #  include <compare>
 #endif
+
+#include <cstddef>
+#include <cstdint>
 
 namespace yk {
 

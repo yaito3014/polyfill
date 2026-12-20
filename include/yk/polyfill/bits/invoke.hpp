@@ -1,9 +1,9 @@
 #ifndef YK_ZZ_POLYFILL_BITS_INVOKE_HPP
 #define YK_ZZ_POLYFILL_BITS_INVOKE_HPP
 
-#include <yk/polyfill/config.hpp>
-
 #include <yk/polyfill/bits/core_traits.hpp>
+
+#include <yk/polyfill/config.hpp>
 
 #include <functional>
 #include <type_traits>

@@ -3,17 +3,16 @@
 
 #include <yk/polyfill/bits/cond_trivial_smf.hpp>
 #include <yk/polyfill/bits/core_traits.hpp>
+#include <yk/polyfill/bits/optional_common.hpp>
 
 #include <yk/polyfill/extension/specialization_of.hpp>
 
-#include <yk/polyfill/bits/optional_common.hpp>  // detail::converts_from_any_cvref
-#include <yk/polyfill/concepts.hpp>              // detail::loose_swap
-#include <yk/polyfill/functional.hpp>            // invoke, invoke_result, is_invocable
-#include <yk/polyfill/memory.hpp>                // construct_at
-#include <yk/polyfill/type_traits.hpp>           // is_swappable, is_nothrow_swappable
-#include <yk/polyfill/utility.hpp>               // in_place_t, in_place
-
+#include <yk/polyfill/concepts.hpp>
 #include <yk/polyfill/config.hpp>
+#include <yk/polyfill/functional.hpp>
+#include <yk/polyfill/memory.hpp>
+#include <yk/polyfill/type_traits.hpp>
+#include <yk/polyfill/utility.hpp>
 
 #include <exception>
 #include <initializer_list>
