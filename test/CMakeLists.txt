@@ -16,15 +16,12 @@ function(yk_polyfill_fetch_catch2)
         GIT_REPOSITORY https://github.com/catchorg/Catch2.git
         GIT_TAG v2.13.10
         GIT_SHALLOW ON
+        FIND_PACKAGE_ARGS 2.13
     )
 
-    set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+    set(CMAKE_POLICY_VERSION_MINIMUM 3.10)
     set(CMAKE_POLICY_DEFAULT_CMP0077 NEW)
     set(CATCH_BUILD_STATIC_LIBRARY ON)
-    # Catch2 v3 caches the reporter name as text, while v2 expects a C++ string literal.
-    if(CATCH_CONFIG_DEFAULT_REPORTER AND CATCH_CONFIG_DEFAULT_REPORTER MATCHES "^[a-zA-Z0-9_-]+$")
-        set(CATCH_CONFIG_DEFAULT_REPORTER "\"${CATCH_CONFIG_DEFAULT_REPORTER}\"")
-    endif()
     FetchContent_MakeAvailable(Catch2)
 
     # Catch2 v2 uses std::nothrow without including <new>, which libc++ does not provide transitively.
