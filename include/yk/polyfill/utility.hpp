@@ -4,9 +4,8 @@
 #include <yk/polyfill/bits/core_traits.hpp>
 #include <yk/polyfill/config.hpp>
 
-#include <type_traits>
-
 #include <tuple>
+#include <type_traits>
 
 #include <cstddef>
 

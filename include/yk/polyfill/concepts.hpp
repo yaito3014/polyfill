@@ -2,7 +2,6 @@
 #define YK_ZZ_POLYFILL_CONCEPTS_HPP
 
 #include <yk/polyfill/config.hpp>
-
 #include <yk/polyfill/type_traits.hpp>
 
 #include <cstddef>

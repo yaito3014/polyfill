@@ -1,9 +1,9 @@
 #ifndef YK_ZZ_POLYFILL_EXTENSION_EBO_STORAGE_HPP
 #define YK_ZZ_POLYFILL_EXTENSION_EBO_STORAGE_HPP
 
-#include <yk/polyfill/config.hpp>
-
 #include <yk/polyfill/bits/core_traits.hpp>
+
+#include <yk/polyfill/config.hpp>
 
 #include <type_traits>
 #include <utility>

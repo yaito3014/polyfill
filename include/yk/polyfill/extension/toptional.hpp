@@ -1,13 +1,12 @@
 #ifndef YK_ZZ_POLYFILL_EXTENSION_TOPTIONAL_HPP
 #define YK_ZZ_POLYFILL_EXTENSION_TOPTIONAL_HPP
 
-#include <yk/polyfill/config.hpp>
-
 #include <yk/polyfill/bits/optional_common.hpp>
 
 #include <yk/polyfill/extension/specialization_of.hpp>
 
 #include <yk/polyfill/concepts.hpp>
+#include <yk/polyfill/config.hpp>
 #include <yk/polyfill/functional.hpp>
 #include <yk/polyfill/memory.hpp>
 #include <yk/polyfill/type_traits.hpp>

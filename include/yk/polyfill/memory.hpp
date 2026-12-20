@@ -1,11 +1,12 @@
 #ifndef YK_ZZ_POLYFILL_MEMORY_HPP
 #define YK_ZZ_POLYFILL_MEMORY_HPP
 
-#include <yk/polyfill/config.hpp>
-
 #include <yk/polyfill/bits/core_traits.hpp>
-#include <yk/polyfill/concepts.hpp>
+
 #include <yk/polyfill/extension/ebo_storage.hpp>
+
+#include <yk/polyfill/concepts.hpp>
+#include <yk/polyfill/config.hpp>
 #include <yk/polyfill/type_traits.hpp>
 
 #include <functional>
@@ -13,11 +14,11 @@
 #include <type_traits>
 #include <utility>
 
-#include <cstddef>
-
 #if YK_POLYFILL_CXX_VERSION >= 202002L
 #  include <compare>
 #endif
+
+#include <cstddef>
 
 namespace yk {
 

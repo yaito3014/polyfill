@@ -2,12 +2,11 @@
 #define YK_ZZ_POLYFILL_SPAN_HPP
 
 #include <yk/polyfill/bits/core_traits.hpp>
-#include <yk/polyfill/type_traits.hpp>
 
 #include <yk/polyfill/config.hpp>
+#include <yk/polyfill/type_traits.hpp>
 
 #include <array>
-#include <cstddef>
 #include <iterator>
 #include <stdexcept>
 #include <type_traits>
@@ -20,6 +19,8 @@
 #if YK_POLYFILL_CXX_VERSION >= 202002L
 #  include <compare>
 #endif
+
+#include <cstddef>
 
 namespace yk {
 

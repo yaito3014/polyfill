@@ -4,7 +4,6 @@
 // derived from https://github.com/iris-cpp/iris with permission from original author
 
 #include <yk/polyfill/config.hpp>
-
 #include <yk/polyfill/type_traits.hpp>
 
 #include <type_traits>

@@ -1,9 +1,9 @@
 #ifndef YK_ZZ_POLYFILL_BITS_FUNCTION_WRAPPER_COMMON_HPP
 #define YK_ZZ_POLYFILL_BITS_FUNCTION_WRAPPER_COMMON_HPP
 
-#include <yk/polyfill/config.hpp>
-
 #include <yk/polyfill/bits/invoke.hpp>
+
+#include <yk/polyfill/config.hpp>
 
 #include <memory>
 #include <type_traits>
