@@ -9,43 +9,35 @@ else()
 endif()
 
 # Fetches Catch2 in a function scope so that the variables set to configure it do not leak into the test suites.
-function(yk_polyfill_fetch_catch2 cxx_standard out_major_version)
+function(yk_polyfill_fetch_catch2)
     include(FetchContent)
-    if(${cxx_standard} LESS 14)
-        FetchContent_Declare(
-            Catch2
-            GIT_REPOSITORY https://github.com/catchorg/Catch2.git
-            GIT_TAG v2.13.10
-            GIT_SHALLOW ON
-        )
+    FetchContent_Declare(
+        Catch2
+        GIT_REPOSITORY https://github.com/catchorg/Catch2.git
+        GIT_TAG v2.13.10
+        GIT_SHALLOW ON
+    )
 
-        set(CMAKE_POSITION_INDEPENDENT_CODE ON)
-        set(CMAKE_POLICY_DEFAULT_CMP0077 NEW)
-        set(CATCH_BUILD_STATIC_LIBRARY ON)
-        FetchContent_MakeAvailable(Catch2)
-
-        # Catch2 v2 uses std::nothrow without including <new>, which libc++ does not provide transitively.
-        include(CheckCXXSourceCompiles)
-        check_cxx_source_compiles(
-            "#include <cstddef>\n#ifndef _LIBCPP_VERSION\n#error not libc++\n#endif\nint main() {}"
-            YK_POLYFILL_STDLIB_IS_LIBCXX
-        )
-        if(YK_POLYFILL_STDLIB_IS_LIBCXX)
-            target_compile_options(Catch2 INTERFACE "SHELL:-include new")
-        endif()
-
-        set(${out_major_version} 2 PARENT_SCOPE)
-    else()
-        FetchContent_Declare(
-            Catch2
-            GIT_REPOSITORY https://github.com/catchorg/Catch2.git
-            GIT_TAG v3.11.0
-            GIT_SHALLOW ON
-        )
-        FetchContent_MakeAvailable(Catch2)
-
-        set(${out_major_version} 3 PARENT_SCOPE)
+    set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+    set(CMAKE_POLICY_DEFAULT_CMP0077 NEW)
+    set(CATCH_BUILD_STATIC_LIBRARY ON)
+    # Catch2 v3 caches the reporter name as text, while v2 expects a C++ string literal.
+    if(CATCH_CONFIG_DEFAULT_REPORTER AND CATCH_CONFIG_DEFAULT_REPORTER MATCHES "^[a-zA-Z0-9_-]+$")
+        set(CATCH_CONFIG_DEFAULT_REPORTER "\"${CATCH_CONFIG_DEFAULT_REPORTER}\"")
     endif()
+    FetchContent_MakeAvailable(Catch2)
+
+    # Catch2 v2 uses std::nothrow without including <new>, which libc++ does not provide transitively.
+    include(CheckCXXSourceCompiles)
+    check_cxx_source_compiles(
+        "#include <cstddef>\n#ifndef _LIBCPP_VERSION\n#error not libc++\n#endif\nint main() {}"
+        YK_POLYFILL_STDLIB_IS_LIBCXX
+    )
+    if(YK_POLYFILL_STDLIB_IS_LIBCXX)
+        target_compile_options(Catch2 INTERFACE "SHELL:-include new")
+    endif()
+
+    set_target_properties(Catch2WithMain PROPERTIES CXX_EXTENSIONS OFF)
 endfunction()
 
 # Builds the given sources of a suite again, through `import yk.polyfill;` instead of the headers.
@@ -71,10 +63,7 @@ function(yk_polyfill_add_module_test_suite cxx_version)
             # CMP0155 is OLD under the minimum version 3.23, so sources are not scanned for imports by default.
             CXX_SCAN_FOR_MODULES ON
     )
-    target_compile_definitions(
-        ${target_name}
-        PRIVATE YK_POLYFILL_TEST_MODULE YK_POLYFILL_CATCH2_MAJOR_VERSION=${YK_POLYFILL_CATCH2_MAJOR_VERSION}
-    )
+    target_compile_definitions(${target_name} PRIVATE YK_POLYFILL_TEST_MODULE)
     # GCC 14 warns that std::auto_ptr's deprecation comes after its definition when it merges the forward declaration that
     # Catch2's libstdc++ headers give the importer with the definition from <memory> in the module.
     target_compile_options(
@@ -112,14 +101,12 @@ endif()
 
 set(YK_POLYFILL_CXX_VERSIONS 11 14 17 20 23 26)
 
+yk_polyfill_fetch_catch2()
+
 foreach(required_cxx_version ${YK_POLYFILL_CXX_VERSIONS})
     if(${required_cxx_version} GREATER ${YK_POLYFILL_CXX_STANDARD})
         continue()
     endif()
-
-    yk_polyfill_fetch_catch2(${YK_POLYFILL_CXX_STANDARD} YK_POLYFILL_CATCH2_MAJOR_VERSION)
-
-    set_target_properties(Catch2WithMain PROPERTIES CXX_EXTENSIONS OFF)
 
     if(EXISTS ${CMAKE_CURRENT_LIST_DIR}/cxx${required_cxx_version})
         add_subdirectory(cxx${required_cxx_version})

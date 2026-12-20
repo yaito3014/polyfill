@@ -41,11 +41,6 @@ target_sources(
 
 set_target_properties(yk_polyfill_cxx11_test PROPERTIES CXX_EXTENSIONS OFF)
 
-target_compile_definitions(
-    yk_polyfill_cxx11_test
-    PRIVATE YK_POLYFILL_CATCH2_MAJOR_VERSION=${YK_POLYFILL_CATCH2_MAJOR_VERSION}
-)
-
 target_compile_features(yk_polyfill_cxx11_test PRIVATE cxx_std_11)
 target_link_libraries(
     yk_polyfill_cxx11_test
@@ -53,6 +48,8 @@ target_link_libraries(
 )
 
 add_test(NAME yk_polyfill_cxx11_test COMMAND yk_polyfill_cxx11_test)
+add_test(NAME yk_polyfill_catch2_version COMMAND yk_polyfill_cxx11_test --libidentify)
+set_tests_properties(yk_polyfill_catch2_version PROPERTIES PASS_REGULAR_EXPRESSION "version: +2[.]")
 
 # Replaces the global operator new, so it is kept out of the shared test executable.
 add_executable(yk_polyfill_cxx11_allocation_test)
@@ -60,11 +57,6 @@ add_executable(yk_polyfill_cxx11_allocation_test)
 target_sources(yk_polyfill_cxx11_allocation_test PRIVATE move_only_function_allocation.cpp)
 
 set_target_properties(yk_polyfill_cxx11_allocation_test PROPERTIES CXX_EXTENSIONS OFF)
-
-target_compile_definitions(
-    yk_polyfill_cxx11_allocation_test
-    PRIVATE YK_POLYFILL_CATCH2_MAJOR_VERSION=${YK_POLYFILL_CATCH2_MAJOR_VERSION}
-)
 
 target_compile_features(yk_polyfill_cxx11_allocation_test PRIVATE cxx_std_11)
 target_link_libraries(

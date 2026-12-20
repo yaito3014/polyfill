@@ -99,7 +99,7 @@ cmake --build build-cxx26
 ctest --test-dir build-cxx26
 ```
 
-A build with `-DCMAKE_CXX_STANDARD=N` includes only test suites whose required standard is `<= N`. Catch2 v2 is used for C++11 builds; Catch2 v3 is used for C++14 and later.
+A build with `-DCMAKE_CXX_STANDARD=N` includes only test suites whose required standard is `<= N`. All test builds use Catch2 v2.13.10.
 
 ## CI
 

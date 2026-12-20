@@ -4,11 +4,6 @@ target_sources(yk_polyfill_cxx20_test PRIVATE constant_wrapper.cpp function_ref.
 
 set_target_properties(yk_polyfill_cxx20_test PROPERTIES CXX_EXTENSIONS OFF)
 
-target_compile_definitions(
-    yk_polyfill_cxx20_test
-    PRIVATE YK_POLYFILL_CATCH2_MAJOR_VERSION=${YK_POLYFILL_CATCH2_MAJOR_VERSION}
-)
-
 target_compile_features(yk_polyfill_cxx20_test PRIVATE cxx_std_20)
 target_link_libraries(
     yk_polyfill_cxx20_test
