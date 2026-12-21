@@ -13,6 +13,7 @@ module;
 #include <yk/polyfill/extension/toptional.hpp>
 #include <yk/polyfill/functional.hpp>
 #include <yk/polyfill/indirect.hpp>
+#include <yk/polyfill/mdspan.hpp>
 #include <yk/polyfill/memory.hpp>
 #include <yk/polyfill/new.hpp>
 #include <yk/polyfill/optional.hpp>
@@ -26,6 +27,7 @@ module;
 export module yk.polyfill;
 
 export namespace yk::polyfill {
+using yk::polyfill::aligned_accessor;
 using yk::polyfill::apply;
 using yk::polyfill::apply_result;
 using yk::polyfill::as_bytes;
@@ -41,11 +43,14 @@ using yk::polyfill::constant_wrapper;
 using yk::polyfill::construct_at;
 using yk::polyfill::copyable_function;
 using yk::polyfill::cw;
+using yk::polyfill::default_accessor;
 using yk::polyfill::default_delete;
+using yk::polyfill::dextents;
 using yk::polyfill::disjunction;
 using yk::polyfill::dynamic_extent;
 using yk::polyfill::exchange;
 using yk::polyfill::expected;
+using yk::polyfill::extents;
 using yk::polyfill::false_type;
 using yk::polyfill::function_ref;
 using yk::polyfill::get;
@@ -80,6 +85,11 @@ using yk::polyfill::is_swappable;
 using yk::polyfill::is_swappable_with;
 using yk::polyfill::is_unbounded_array;
 using yk::polyfill::launder;
+using yk::polyfill::layout_left;
+using yk::polyfill::layout_left_padded;
+using yk::polyfill::layout_right;
+using yk::polyfill::layout_right_padded;
+using yk::polyfill::layout_stride;
 using yk::polyfill::make_index_sequence;
 using yk::polyfill::make_integer_sequence;
 using yk::polyfill::make_optional;

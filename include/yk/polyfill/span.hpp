@@ -537,7 +537,7 @@ private:
   pointer data_;
 };
 
-#if !(__cpp_inline_variables >= 201606L)
+#if __cpp_inline_variables < 201606L
 template<class ElementType, std::size_t Extent>
 constexpr std::size_t span<ElementType, Extent>::extent;
 #endif

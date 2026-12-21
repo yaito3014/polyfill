@@ -11,6 +11,7 @@ target_sources(
         expected.cpp
         integer_sequence.cpp
         span.cpp
+        mdspan.cpp
 )
 
 set_target_properties(yk_polyfill_cxx14_test PROPERTIES CXX_EXTENSIONS OFF)
@@ -27,6 +28,7 @@ yk_polyfill_add_module_test_suite(
     14
     expected.cpp
     integer_sequence.cpp
+    mdspan.cpp
     optional.cpp
     ranges_swap.cpp
     span.cpp

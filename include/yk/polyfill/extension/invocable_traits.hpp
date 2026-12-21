@@ -52,7 +52,7 @@ struct invocable_traits_function {
   using function_type = typename invocable_function_type<R, IsNoexcept, IsVariadic, Args...>::type;
 };
 
-#if !(__cpp_inline_variables >= 201606L)
+#if __cpp_inline_variables < 201606L
 // Before C++17, an odr-used static constexpr data member needs a definition at namespace scope.
 template<class R, bool IsConst, bool IsVolatile, bool IsLvalueRef, bool IsRvalueRef, bool IsNoexcept, bool IsVariadic, class... Args>
 constexpr std::size_t invocable_traits_function<R, IsConst, IsVolatile, IsLvalueRef, IsRvalueRef, IsNoexcept, IsVariadic, Args...>::arity;

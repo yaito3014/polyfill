@@ -198,7 +198,7 @@ public:
 
   YK_POLYFILL_NODISCARD friend bool operator==(copyable_function const& f, std::nullptr_t) noexcept { return !f; }
 
-#  if !(__cpp_impl_three_way_comparison >= 201907L)
+#  if __cpp_impl_three_way_comparison < 201907L
   // Since C++20, these are rewritten from the operator== above.
   YK_POLYFILL_NODISCARD friend bool operator==(std::nullptr_t, copyable_function const& f) noexcept { return !f; }
   YK_POLYFILL_NODISCARD friend bool operator!=(copyable_function const& f, std::nullptr_t) noexcept { return static_cast<bool>(f); }

@@ -15,6 +15,7 @@ target_sources(
         unique_ptr.cpp
         loose_swap.cpp
         span.cpp
+        mdspan.cpp
 )
 
 set_target_properties(yk_polyfill_cxx17_test PROPERTIES CXX_EXTENSIONS OFF)
@@ -42,6 +43,7 @@ yk_polyfill_add_module_test_suite(
     copyable_function.cpp
     expected.cpp
     invocable_traits.cpp
+    mdspan.cpp
     move_only_function.cpp
     optional.cpp
     span.cpp

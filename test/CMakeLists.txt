@@ -85,6 +85,7 @@ if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND CMAKE_CXX_COMPILER_VERSION VERSION_L
         APPEND YK_POLYFILL_MODULE_TEST_EXCLUDED
         cxx11/integral_constant.cpp
         cxx17/expected.cpp
+        cxx17/mdspan.cpp
         cxx17/span.cpp
         cxx20/function_ref.cpp
         cxx20/span.cpp

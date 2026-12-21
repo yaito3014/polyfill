@@ -21,6 +21,7 @@ All headers are included via `<yk/polyfill/...>`. Everything lives in the `yk::p
 | `variant.hpp` | `variant`, `visit`, `monostate` |
 | `bit.hpp` | `bit_cast` |
 | `span.hpp` | `span`, `dynamic_extent`, `as_bytes`, `as_writable_bytes` (the latter two require C++17) |
+| `mdspan.hpp` | `extents`, `dextents`, `dynamic_extent`, `layout_left`, `layout_right`, `layout_stride`, `layout_left_padded`, `layout_right_padded`, `default_accessor`, `aligned_accessor` |
 | `indirect.hpp` | `indirect` |
 | `polymorphic.hpp` | `polymorphic` |
 
