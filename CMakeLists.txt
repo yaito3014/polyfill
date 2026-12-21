@@ -104,9 +104,16 @@ if(YK_POLYFILL_INSTALL)
         NO_CHECK_REQUIRED_COMPONENTS_MACRO
     )
 
+    # Before 1.0, a minor release may break compatibility.
+    if(PROJECT_VERSION_MAJOR EQUAL 0)
+        set(YK_POLYFILL_COMPATIBILITY SameMinorVersion)
+    else()
+        set(YK_POLYFILL_COMPATIBILITY SameMajorVersion)
+    endif()
+
     write_basic_package_version_file(
         ${CMAKE_CURRENT_BINARY_DIR}/yk_polyfill-config-version.cmake
-        COMPATIBILITY SameMajorVersion
+        COMPATIBILITY ${YK_POLYFILL_COMPATIBILITY}
     )
 
     install(
