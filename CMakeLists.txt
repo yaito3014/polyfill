@@ -63,72 +63,77 @@ if(YK_POLYFILL_BUILD_TESTING)
 endif()
 
 # install
-set(YK_POLYFILL_INSTALL_CMAKEDIR ${CMAKE_INSTALL_LIBDIR}/cmake/yk_polyfill)
+option(YK_POLYFILL_INSTALL "generate install rules for yk_polyfill" ${PROJECT_IS_TOP_LEVEL})
 
-install(
-    TARGETS yk_polyfill
-    EXPORT yk_polyfill-targets
-    FILE_SET yk_polyfill_headers_set
-)
+if(YK_POLYFILL_INSTALL)
+    set(YK_POLYFILL_INSTALL_CMAKEDIR ${CMAKE_INSTALL_LIBDIR}/cmake/yk_polyfill)
 
-set(YK_POLYFILL_EXPORT_MODULE_ARGS)
-if(TARGET yk_polyfill_module)
-    # The interface unit is installed as source, since BMIs depend on the compiler and its flags.
     install(
-        TARGETS yk_polyfill_module
+        TARGETS yk_polyfill
         EXPORT yk_polyfill-targets
-        ARCHIVE
-        FILE_SET CXX_MODULES DESTINATION ${YK_POLYFILL_INSTALL_CMAKEDIR}/modules
+        FILE_SET yk_polyfill_headers_set
     )
-    set(YK_POLYFILL_EXPORT_MODULE_ARGS CXX_MODULES_DIRECTORY cxx-modules)
-endif()
 
-install(
-    EXPORT yk_polyfill-targets
-    FILE yk_polyfill-targets.cmake
-    NAMESPACE yk_polyfill::
-    DESTINATION ${YK_POLYFILL_INSTALL_CMAKEDIR}
-    ${YK_POLYFILL_EXPORT_MODULE_ARGS}
-)
+    set(YK_POLYFILL_EXPORT_MODULE_ARGS)
+    if(TARGET yk_polyfill_module)
+        # The interface unit is installed as source, since BMIs depend on the compiler and its flags.
+        install(
+            TARGETS yk_polyfill_module
+            EXPORT yk_polyfill-targets
+            ARCHIVE
+            FILE_SET CXX_MODULES DESTINATION ${YK_POLYFILL_INSTALL_CMAKEDIR}/modules
+        )
+        set(YK_POLYFILL_EXPORT_MODULE_ARGS CXX_MODULES_DIRECTORY cxx-modules)
+    endif()
 
-include(CMakePackageConfigHelpers)
+    install(
+        EXPORT yk_polyfill-targets
+        FILE yk_polyfill-targets.cmake
+        NAMESPACE yk_polyfill::
+        DESTINATION ${YK_POLYFILL_INSTALL_CMAKEDIR}
+        ${YK_POLYFILL_EXPORT_MODULE_ARGS}
+    )
 
-configure_package_config_file(
-    ${CMAKE_CURRENT_SOURCE_DIR}/cmake/yk_polyfill-config.cmake.in
-    ${CMAKE_CURRENT_BINARY_DIR}/yk_polyfill-config.cmake
-    INSTALL_DESTINATION ${YK_POLYFILL_INSTALL_CMAKEDIR}
-    NO_SET_AND_CHECK_MACRO
-    NO_CHECK_REQUIRED_COMPONENTS_MACRO
-)
+    include(CMakePackageConfigHelpers)
 
-write_basic_package_version_file(
-    ${CMAKE_CURRENT_BINARY_DIR}/yk_polyfill-config-version.cmake
-    VERSION 0.0.0
-    COMPATIBILITY SameMajorVersion
-)
-
-install(
-    FILES
+    configure_package_config_file(
+        ${CMAKE_CURRENT_SOURCE_DIR}/cmake/yk_polyfill-config.cmake.in
         ${CMAKE_CURRENT_BINARY_DIR}/yk_polyfill-config.cmake
+        INSTALL_DESTINATION ${YK_POLYFILL_INSTALL_CMAKEDIR}
+        NO_SET_AND_CHECK_MACRO
+        NO_CHECK_REQUIRED_COMPONENTS_MACRO
+    )
+
+    write_basic_package_version_file(
         ${CMAKE_CURRENT_BINARY_DIR}/yk_polyfill-config-version.cmake
-    DESTINATION ${YK_POLYFILL_INSTALL_CMAKEDIR}
-)
+        VERSION 0.0.0
+        COMPATIBILITY SameMajorVersion
+    )
 
-export(
-    EXPORT yk_polyfill-targets
-    NAMESPACE yk_polyfill::
-    FILE ${CMAKE_CURRENT_BINARY_DIR}/yk_polyfill-targets.cmake
-    ${YK_POLYFILL_EXPORT_MODULE_ARGS}
-)
-
-# CPS
-if(CMAKE_VERSION VERSION_GREATER_EQUAL 4.3)
     install(
-        PACKAGE_INFO yk_polyfill
-        EXPORT yk_polyfill-targets
+        FILES
+            ${CMAKE_CURRENT_BINARY_DIR}/yk_polyfill-config.cmake
+            ${CMAKE_CURRENT_BINARY_DIR}/yk_polyfill-config-version.cmake
+        DESTINATION ${YK_POLYFILL_INSTALL_CMAKEDIR}
     )
+
+    # The build-tree exports read the export set that install(TARGETS) defines.
     export(
-        PACKAGE_INFO yk_polyfill
         EXPORT yk_polyfill-targets
+        NAMESPACE yk_polyfill::
+        FILE ${CMAKE_CURRENT_BINARY_DIR}/yk_polyfill-targets.cmake
+        ${YK_POLYFILL_EXPORT_MODULE_ARGS}
     )
+
+    # CPS
+    if(CMAKE_VERSION VERSION_GREATER_EQUAL 4.3)
+        install(
+            PACKAGE_INFO yk_polyfill
+            EXPORT yk_polyfill-targets
+        )
+        export(
+            PACKAGE_INFO yk_polyfill
+            EXPORT yk_polyfill-targets
+        )
+    endif()
 endif()
