@@ -107,8 +107,10 @@ if(YK_POLYFILL_INSTALL)
     # Before 1.0, a minor release may break compatibility.
     if(PROJECT_VERSION_MAJOR EQUAL 0)
         set(YK_POLYFILL_COMPATIBILITY SameMinorVersion)
+        set(YK_POLYFILL_COMPAT_VERSION ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR})
     else()
         set(YK_POLYFILL_COMPATIBILITY SameMajorVersion)
+        set(YK_POLYFILL_COMPAT_VERSION ${PROJECT_VERSION_MAJOR}.0)
     endif()
 
     write_basic_package_version_file(
@@ -136,10 +138,16 @@ if(YK_POLYFILL_INSTALL)
         install(
             PACKAGE_INFO yk_polyfill
             EXPORT yk_polyfill-targets
+            VERSION ${PROJECT_VERSION}
+            COMPAT_VERSION ${YK_POLYFILL_COMPAT_VERSION}
+            ${YK_POLYFILL_EXPORT_MODULE_ARGS}
         )
         export(
             PACKAGE_INFO yk_polyfill
             EXPORT yk_polyfill-targets
+            VERSION ${PROJECT_VERSION}
+            COMPAT_VERSION ${YK_POLYFILL_COMPAT_VERSION}
+            ${YK_POLYFILL_EXPORT_MODULE_ARGS}
         )
     endif()
 endif()
