@@ -106,7 +106,6 @@ if(YK_POLYFILL_INSTALL)
 
     write_basic_package_version_file(
         ${CMAKE_CURRENT_BINARY_DIR}/yk_polyfill-config-version.cmake
-        VERSION 0.0.0
         COMPATIBILITY SameMajorVersion
     )
 
