@@ -7,7 +7,7 @@ set_target_properties(yk_polyfill_cxx20_test PROPERTIES CXX_EXTENSIONS OFF)
 target_compile_features(yk_polyfill_cxx20_test PRIVATE cxx_std_20)
 target_link_libraries(
     yk_polyfill_cxx20_test
-    PRIVATE yk::polyfill Catch2::Catch2WithMain
+    PRIVATE yk_polyfill::yk_polyfill Catch2::Catch2WithMain
 )
 
 add_test(NAME yk_polyfill_cxx20_test COMMAND yk_polyfill_cxx20_test)

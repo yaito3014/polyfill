@@ -8,7 +8,6 @@ include(GNUInstallDirs)
 
 # library
 add_library(yk_polyfill INTERFACE)
-set_target_properties(yk_polyfill PROPERTIES EXPORT_NAME polyfill)
 if(MSVC)
     target_compile_options(yk_polyfill INTERFACE /Zc:__cplusplus)
 endif()
@@ -23,7 +22,7 @@ target_sources(
 )
 
 # alias
-add_library(yk::polyfill ALIAS yk_polyfill)
+add_library(yk_polyfill::yk_polyfill ALIAS yk_polyfill)
 
 # named module
 option(
@@ -51,8 +50,8 @@ if(YK_POLYFILL_MODULE)
         PRIVATE $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include> $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
     )
     target_compile_features(yk_polyfill_module PUBLIC cxx_std_20)
-    set_target_properties(yk_polyfill_module PROPERTIES EXPORT_NAME polyfill_module)
-    add_library(yk::polyfill_module ALIAS yk_polyfill_module)
+    set_target_properties(yk_polyfill_module PROPERTIES EXPORT_NAME module)
+    add_library(yk_polyfill::module ALIAS yk_polyfill_module)
 endif()
 
 # test
@@ -64,9 +63,11 @@ if(YK_POLYFILL_BUILD_TESTING)
 endif()
 
 # install
+set(YK_POLYFILL_INSTALL_CMAKEDIR ${CMAKE_INSTALL_LIBDIR}/cmake/yk_polyfill)
+
 install(
     TARGETS yk_polyfill
-    EXPORT yk-polyfill-export
+    EXPORT yk_polyfill-targets
     FILE_SET yk_polyfill_headers_set
 )
 
@@ -75,61 +76,59 @@ if(TARGET yk_polyfill_module)
     # The interface unit is installed as source, since BMIs depend on the compiler and its flags.
     install(
         TARGETS yk_polyfill_module
-        EXPORT yk-polyfill-export
+        EXPORT yk_polyfill-targets
         ARCHIVE
-        FILE_SET CXX_MODULES DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/yk/polyfill/modules
+        FILE_SET CXX_MODULES DESTINATION ${YK_POLYFILL_INSTALL_CMAKEDIR}/modules
     )
     set(YK_POLYFILL_EXPORT_MODULE_ARGS CXX_MODULES_DIRECTORY cxx-modules)
 endif()
 
 install(
-    EXPORT yk-polyfill-export
-    FILE yk-polyfill-targets.cmake
-    NAMESPACE yk::
-    DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/yk/polyfill
+    EXPORT yk_polyfill-targets
+    FILE yk_polyfill-targets.cmake
+    NAMESPACE yk_polyfill::
+    DESTINATION ${YK_POLYFILL_INSTALL_CMAKEDIR}
     ${YK_POLYFILL_EXPORT_MODULE_ARGS}
 )
 
 include(CMakePackageConfigHelpers)
 
 configure_package_config_file(
-    ${CMAKE_CURRENT_SOURCE_DIR}/cmake/yk-polyfill-config.cmake.in
-    ${CMAKE_CURRENT_BINARY_DIR}/yk-polyfill-config.cmake
-    INSTALL_DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/yk/polyfill
+    ${CMAKE_CURRENT_SOURCE_DIR}/cmake/yk_polyfill-config.cmake.in
+    ${CMAKE_CURRENT_BINARY_DIR}/yk_polyfill-config.cmake
+    INSTALL_DESTINATION ${YK_POLYFILL_INSTALL_CMAKEDIR}
     NO_SET_AND_CHECK_MACRO
     NO_CHECK_REQUIRED_COMPONENTS_MACRO
 )
 
 write_basic_package_version_file(
-    ${CMAKE_CURRENT_BINARY_DIR}/yk-polyfill-config-version.cmake
+    ${CMAKE_CURRENT_BINARY_DIR}/yk_polyfill-config-version.cmake
     VERSION 0.0.0
     COMPATIBILITY SameMajorVersion
 )
 
 install(
     FILES
-        ${CMAKE_CURRENT_BINARY_DIR}/yk-polyfill-config.cmake
-        ${CMAKE_CURRENT_BINARY_DIR}/yk-polyfill-config-version.cmake
-    DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/yk/polyfill
+        ${CMAKE_CURRENT_BINARY_DIR}/yk_polyfill-config.cmake
+        ${CMAKE_CURRENT_BINARY_DIR}/yk_polyfill-config-version.cmake
+    DESTINATION ${YK_POLYFILL_INSTALL_CMAKEDIR}
 )
 
 export(
-    EXPORT yk-polyfill-export
-    NAMESPACE yk::
-    FILE ${CMAKE_CURRENT_BINARY_DIR}/yk-polyfill-targets.cmake
+    EXPORT yk_polyfill-targets
+    NAMESPACE yk_polyfill::
+    FILE ${CMAKE_CURRENT_BINARY_DIR}/yk_polyfill-targets.cmake
     ${YK_POLYFILL_EXPORT_MODULE_ARGS}
 )
 
 # CPS
 if(CMAKE_VERSION VERSION_GREATER_EQUAL 4.3)
     install(
-        PACKAGE_INFO yk-polyfill
-        EXPORT yk-polyfill-export
-        PROJECT yk_polyfill
+        PACKAGE_INFO yk_polyfill
+        EXPORT yk_polyfill-targets
     )
     export(
-        PACKAGE_INFO yk-polyfill
-        EXPORT yk-polyfill-export
-        PROJECT yk_polyfill
+        PACKAGE_INFO yk_polyfill
+        EXPORT yk_polyfill-targets
     )
 endif()

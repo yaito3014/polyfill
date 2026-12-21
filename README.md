@@ -1,4 +1,4 @@
-# yk-polyfill
+# yk_polyfill
 
 A header-only C++ library that backports standard library features to older C++ standards.
 
@@ -63,10 +63,10 @@ auto result = opt.and_then([](int x) -> pf::optional<int> { return x * 2; });
 
 ### Named module
 
-With C++20, CMake 3.28 or later, and the Ninja or Visual Studio generator, configuring with `-DYK_POLYFILL_MODULE=ON` adds the `yk::polyfill_module` target, which provides the named module `yk.polyfill`:
+With C++20, CMake 3.28 or later, and the Ninja or Visual Studio generator, configuring with `-DYK_POLYFILL_MODULE=ON` adds the `yk_polyfill::module` target, which provides the named module `yk.polyfill`:
 
 ```cmake
-target_link_libraries(your_target PRIVATE yk::polyfill_module)
+target_link_libraries(your_target PRIVATE yk_polyfill::module)
 ```
 
 ```cpp
