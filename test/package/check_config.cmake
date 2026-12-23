@@ -1,0 +1,10 @@
+# find_package only tends to prefer the CPS file, so check which file it read.
+if(CMAKE_VERSION VERSION_GREATER_EQUAL 4.3)
+    set(yk_polyfill_expected_config yk_polyfill.cps)
+else()
+    set(yk_polyfill_expected_config yk_polyfill-config.cmake)
+endif()
+get_filename_component(yk_polyfill_found_config "${yk_polyfill_CONFIG}" NAME)
+if(NOT yk_polyfill_found_config STREQUAL yk_polyfill_expected_config)
+    message(FATAL_ERROR "yk_polyfill was found through ${yk_polyfill_CONFIG}, expected ${yk_polyfill_expected_config}")
+endif()

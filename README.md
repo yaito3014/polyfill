@@ -1,4 +1,4 @@
-# yk-polyfill
+# yk_polyfill
 
 A header-only C++ library that backports standard library features to older C++ standards.
 
@@ -45,9 +45,20 @@ All headers are included via `<yk/polyfill/...>`. Everything lives in the `yk::p
 ### CMake
 
 ```cmake
-add_subdirectory(polyfill)
-target_link_libraries(your_target PRIVATE yk::polyfill::cxx11)  # or cxx14, cxx17, cxx20, cxx23, cxx26
+find_package(yk_polyfill REQUIRED)
+target_link_libraries(your_target PRIVATE yk_polyfill::yk_polyfill)
 ```
+
+`FetchContent` and `add_subdirectory` define the same target:
+
+```cmake
+include(FetchContent)
+FetchContent_Declare(yk_polyfill GIT_REPOSITORY https://github.com/yaito3014/polyfill.git GIT_TAG main)
+FetchContent_MakeAvailable(yk_polyfill)
+target_link_libraries(your_target PRIVATE yk_polyfill::yk_polyfill)
+```
+
+The one target serves every standard: the headers adapt to the standard `your_target` is compiled with.
 
 ### Code
 
@@ -63,10 +74,10 @@ auto result = opt.and_then([](int x) -> pf::optional<int> { return x * 2; });
 
 ### Named module
 
-With C++20, CMake 3.28 or later, and the Ninja or Visual Studio generator, configuring with `-DYK_POLYFILL_MODULE=ON` adds the `yk::polyfill_module` target, which provides the named module `yk.polyfill`:
+With C++20, CMake 3.28 or later, and the Ninja or Visual Studio generator, configuring with `-DYK_POLYFILL_MODULE=ON` adds the `yk_polyfill::module` target, which provides the named module `yk.polyfill`:
 
 ```cmake
-target_link_libraries(your_target PRIVATE yk::polyfill_module)
+target_link_libraries(your_target PRIVATE yk_polyfill::module)
 ```
 
 ```cpp
