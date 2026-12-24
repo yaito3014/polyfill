@@ -37,7 +37,7 @@ library's template, regenerate it with Clang on `PATH`, taking the script from
 the cpp-ci release that `.github/workflows/test.yml` pins:
 
 ```bash
-uv run --script https://raw.githubusercontent.com/yaito3014/cpp-ci/v0.3.0/tools/gen_module.py \
+uv run --script https://raw.githubusercontent.com/yaito3014/cpp-ci/v0.4.2/tools/gen_module.py \
   --module yk.polyfill --namespace yk::polyfill \
   --include-dir include --output modules/yk.polyfill.cppm \
   $(cd include && find yk -name '*.hpp' -not -path '*/bits/*' -not -name config.hpp | LC_ALL=C sort)
